@@ -1,0 +1,67 @@
+# Plan – Min Test Portfolio
+
+Portfoliosajt i ren HTML + CSS (plus en liten JS-fil för mobilmeny och case-hover), byggd utifrån Figma-filen **Test Portfolio**, sidan *Startsida*.
+
+## Underlag från Figma
+
+| Vad | Värde |
+| --- | --- |
+| Desktop-frame | 1440 px bred |
+| Mobil-frame | 375 px bred |
+| Typsnitt | Times New Roman, Regular 400 |
+| Textstorlekar | Body 20 px, Subheading 32 px, Link S 20 px (line-height 100 %) |
+| Färger | Text `#000000`, bakgrund `#FFFFFF`, länk `#0000EE` |
+| Grid | 12 kolumner, marginal 16 px, gap 16 px |
+| Komponenter | Navigation (desktop / mobil stängd / mobil öppen), Hero, Text Section, Kompetenser, CASE (4 varianter), CONTACT, Link (S/L, default/hover), Gallery Slider |
+
+## Beslut
+
+- **Case-hover:** projektbilder visas runt tabellen när man hovrar över en rad (bara desktop). Mobil visar bara tabellen.
+- **SKOGEN.mp4:** spelas ljudlöst och loopande i SKOGEN-hovern.
+- **PRJ3 SPÅR:** ingen hover än, men koden förbereds så att den är lätt att lägga till.
+- **Gallery Slider:** byggs inte nu.
+- **Responsivt:** en layoutbrytpunkt (~768 px). Storlekar skalar mjukt med `clamp()` mellan 375 och 1440 px. Över 1440 px centreras innehållet med maxbredd.
+- **Hero-animation:** träd + ”WILLIAM BAI” är en bildruta-för-bildruta-animation med tre PNG-rutor (PFL11 → PFL12 → PFL13), ~0,2 s per ruta, loop på 0,614 s. Mobil får samma loop som desktop (uppehållet i Figmas mobiltidslinje var ett misstag). Byggs med ren CSS (`@keyframes` med `step-end`). Vid `prefers-reduced-motion` visas bara första rutan. Rutorna används i 1x (1920×1080), konverterade till WebP. Större original kan bytas in senare.
+- **Grafik:** övriga handritade rubriker och illustrationer exporteras som SVG från Figma.
+- **Mobilmeny:** liten JS-toggle med `aria-expanded`.
+- **Repo:** lokalt git-repo och GitHub. Commit efter varje steg.
+
+## Filstruktur
+
+```
+index.html
+css/
+  tokens.css      – variabler från Figma (färg, typografi, grid, spacing)
+  base.css        – reset, typografi, länkar, hjälpklasser
+  layout.css      – grid och sektioner
+  components.css  – nav, hero, competence, case, contact
+js/
+  main.js         – mobilmeny + case-hover
+assets/
+  svg/            – exporterade vektorer
+  img/            – case-bilder
+  video/          – SKOGEN.mp4
+```
+
+## Steg
+
+Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) och en commit.
+
+- [ ] **0. Projektgrund:** git-repo, `.gitignore`, mappstruktur, flytta befintliga bilder och videon till `assets/`. *(Commit: planen.)*
+- [ ] **1. Design tokens och bas-CSS:** variabler från Figma, reset, typografi, `clamp()`-skala, 12-kolumners grid, länkstilar (S/L, default/hover).
+- [ ] **2. Export av grafik:** SVG:er (figurer, WHO AM I, COMPETENCE, CASE, CONTACT), hero-rutorna PFL11–13 som WebP och case-bilderna från Figma, optimerade.
+- [ ] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
+- [ ] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
+- [ ] **5. Who am I:** rubrik och högerställd brödtext.
+- [ ] **6. Competence:** rubrik och fyra listor (Tools, Clients, Education, Hobbies) med desktopens förskjutna layout och mobilens 2×2.
+- [ ] **7. Case-tabell:** semantisk tabell/lista, desktop med fyra kolumner, mobil med namn och beställare staplade.
+- [ ] **8. Case-hover:** bilder och video som visas vid hover/fokus per projekt, placerade som i Figma-varianterna, med respekt för `prefers-reduced-motion`.
+- [ ] **9. Contact:** rubrik och länkar för mail, Instagram och telefon (`mailto:`, `tel:`).
+- [ ] **10. Finjustering:** pixeljämförelse mot Figma på 375 / 768 / 1024 / 1440 / 1920 px, tillgänglighet (alt-texter, fokus, kontrast), bildstorlekar och laddning.
+- [ ] **11. GitHub:** skapa repo, pusha, och eventuellt publicera med GitHub Pages.
+
+## Öppna frågor för senare
+
+- Innehåll: riktig ”Who am I”-text (nu lorem ipsum) och riktiga kompetenslistor.
+- Ska case-raderna länka till egna sidor längre fram?
+- Hover-bilder för PRJ3 SPÅR.
