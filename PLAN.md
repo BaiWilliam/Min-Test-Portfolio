@@ -9,9 +9,9 @@ Portfoliosajt i ren HTML + CSS (plus en liten JS-fil för mobilmeny och case-hov
 | Desktop-frame | 1440 px bred |
 | Mobil-frame | 375 px bred |
 | Typsnitt | Times New Roman, Regular 400 |
-| Textstorlekar | Body 20 px, Subheading 32 px, Link S 20 px (line-height 100 %) |
-| Färger | Text `#000000`, bakgrund `#FFFFFF`, länk `#0000EE` |
-| Grid | 12 kolumner, marginal 16 px, gap 16 px |
+| Textstorlekar (desktop / mobil) | Body 20/16, Subheading 32/24, Heading 2 64/40, Link S 20/16, Link L 64/40 px (line-height 100 %) |
+| Färger | Text `#000000`, hover `#484848`, bakgrund `#FFFFFF`, länk `#0000EE` |
+| Grid (desktop / mobil) | 12/6 kolumner, marginal 16/8 px, gap 16/8 px |
 | Komponenter | Navigation (desktop / mobil stängd / mobil öppen), Hero, Text Section, Kompetenser, CASE (4 varianter), CONTACT, Link (S/L, default/hover), Gallery Slider |
 
 ## Beslut
@@ -21,8 +21,10 @@ Portfoliosajt i ren HTML + CSS (plus en liten JS-fil för mobilmeny och case-hov
 - **PRJ3 SPÅR:** ingen hover än, men koden förbereds så att den är lätt att lägga till.
 - **Gallery Slider:** byggs inte nu.
 - **Responsivt:** en layoutbrytpunkt (~768 px). Storlekar skalar mjukt med `clamp()` mellan 375 och 1440 px. Över 1440 px centreras innehållet med maxbredd.
-- **Hero-animation:** träd + ”WILLIAM BAI” är en bildruta-för-bildruta-animation med tre PNG-rutor (PFL11 → PFL12 → PFL13), ~0,2 s per ruta, loop på 0,614 s. Mobil får samma loop som desktop (uppehållet i Figmas mobiltidslinje var ett misstag). Byggs med ren CSS (`@keyframes` med `step-end`). Vid `prefers-reduced-motion` visas bara första rutan. Rutorna används i 1x (1920×1080), konverterade till WebP. Större original kan bytas in senare.
-- **Grafik:** övriga handritade rubriker och illustrationer exporteras som SVG från Figma.
+- **Hero-animation:** träd + ”WILLIAM BAI” är en bildruta-för-bildruta-animation med tre PNG-rutor (PFL11 → PFL12 → PFL13), ~0,2 s per ruta, loop på 0,614 s. Mobil får samma loop som desktop (uppehållet i Figmas mobiltidslinje var ett misstag). Byggs med ren CSS (`@keyframes` med `step-end`). Vid `prefers-reduced-motion` visas bara första rutan. Rutorna används i 1x (1920×1080). Större original kan bytas in senare.
+- **Grafik:** rubrikerna (WHO AM I, COMPETENCE, CASE, CONTACT), figurerna och hero-rutorna är rasterbilder i Figma, inte vektorer. De används som PNG med genomskinlighet (redan små, 12–164 kB). WebP gick inte att skapa (`sips` saknar stöd och inga andra verktyg finns), så case-fotona är JPEG, nedskalade från 4000×3000 till 1024×768.
+- **Rubrikerna är sticky** i Figma (`position: sticky; top: 0`) och stannar kvar överst medan man skrollar genom sektionen.
+- **Video:** skogen.mp4 är 1920×1080, 5 s, H.264, utan ljud (2,8 MB). Den visas 356×200 px och laddas först vid hover. Den kan göras om till mindre storlek senare om ffmpeg installeras.
 - **Mobilmeny:** liten JS-toggle med `aria-expanded`.
 - **Repo:** lokalt git-repo och GitHub. Commit efter varje steg.
 
@@ -38,8 +40,9 @@ css/
 js/
   main.js         – mobilmeny + case-hover
 assets/
-  svg/            – exporterade vektorer
-  img/            – case-bilder
+  img/hero/       – pfl11–13 (animationsrutor), audience (figurerna)
+  img/headings/   – handritade rubriker
+  img/case/       – case-bilder (JPEG)
   video/          – skogen.mp4
 source/           – originalfiler som inte används på sajten (t.ex. PFL1–3, bara trädet)
 ```
@@ -50,7 +53,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) o
 
 - [x] **0. Projektgrund:** git-repo, `.gitignore`, mappstruktur, flytta befintliga bilder och videon till `assets/`. *(Commit: planen.)*
 - [x] **1. Design tokens och bas-CSS:** variabler från Figma, reset, typografi, `clamp()`-skala, 12-kolumners grid, länkstilar (S/L, default/hover).
-- [ ] **2. Export av grafik:** SVG:er (figurer, WHO AM I, COMPETENCE, CASE, CONTACT), hero-rutorna PFL11–13 som WebP och case-bilderna från Figma, optimerade.
+- [x] **2. Export av grafik:** rubriker, figurer och hero-rutor som PNG, case-bilderna som JPEG (nedskalade) – allt hämtat från Figma.
 - [ ] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
 - [ ] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
 - [ ] **5. Who am I:** rubrik och högerställd brödtext.
