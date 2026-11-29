@@ -1,1 +1,27 @@
-/* Grid och sektionslayout. Fylls i steg 1 och framåt. */
+/* ==========================================================================
+   Layout – grid från Figma
+   Mobil: 6 kolumner, marginal 8, gap 8.
+   Desktop: 12 kolumner, marginal 16, gap 16.
+   Över 1440 px centreras innehållet.
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  width: 100%;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+/* Fullbredd i griden */
+.col-full {
+  grid-column: 1 / -1;
+}

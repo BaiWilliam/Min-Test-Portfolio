@@ -1,1 +1,43 @@
-/* Design tokens från Figma: färger, typografi, grid och spacing. Fylls i steg 1. */
+/* ==========================================================================
+   Design tokens – hämtade från Figma (Test Portfolio)
+   Mobil = 375 px-frame, Desktop = 1440 px-frame.
+   Storlekar skalar linjärt mellan 375 och 1440 px med clamp():
+     clamp(mobil, intercept + lutning * vw, desktop)
+     lutning   = (desktop - mobil) / (1440 - 375) * 100vw
+     intercept = mobil - (desktop - mobil) * 375 / 1065
+   ========================================================================== */
+
+:root {
+  /* Färger */
+  --color-text-primary: #000000;    /* text/primary */
+  --color-text-secondary: #484848;  /* text/secondary (hover) */
+  --color-bg-primary: #ffffff;      /* background/primary */
+  --color-blue: #0000ee;            /* blue (länkar) */
+
+  /* Typsnitt */
+  --font-family: "Times New Roman", Times, serif;
+  --font-weight-regular: 400;
+  --line-height: 1;                 /* 100 % i alla textstilar */
+
+  /* Textstorlekar                     mobil → desktop */
+  --text-body: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);          /* 16 → 20 */
+  --text-link-sm: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);       /* 16 → 20 */
+  --text-subheading: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);    /* 24 → 32 */
+  --text-heading-2: clamp(2.5rem, 1.9718rem + 2.2535vw, 4rem);     /* 40 → 64 */
+  --text-link-lg: clamp(2.5rem, 1.9718rem + 2.2535vw, 4rem);       /* 40 → 64 */
+
+  /* Grid */
+  --grid-columns: 6;                                                /* 6 → 12 vid brytpunkten */
+  --grid-margin: clamp(8px, 5.1831px + 0.7512vw, 16px);             /* 8 → 16 */
+  --grid-gap: clamp(8px, 5.1831px + 0.7512vw, 16px);                /* 8 → 16 */
+  --grid-max-width: 1440px;                                         /* grid/design-size */
+
+  /* Brytpunkt (kan inte användas i @media, finns här som dokumentation):
+     48em = 768 px – mobil-layout under, desktop-layout över. */
+}
+
+@media (min-width: 48em) {
+  :root {
+    --grid-columns: 12;
+  }
+}

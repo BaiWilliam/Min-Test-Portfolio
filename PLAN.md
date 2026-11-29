@@ -49,7 +49,7 @@ source/           – originalfiler som inte används på sajten (t.ex. PFL1–3
 Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) och en commit.
 
 - [x] **0. Projektgrund:** git-repo, `.gitignore`, mappstruktur, flytta befintliga bilder och videon till `assets/`. *(Commit: planen.)*
-- [ ] **1. Design tokens och bas-CSS:** variabler från Figma, reset, typografi, `clamp()`-skala, 12-kolumners grid, länkstilar (S/L, default/hover).
+- [x] **1. Design tokens och bas-CSS:** variabler från Figma, reset, typografi, `clamp()`-skala, 12-kolumners grid, länkstilar (S/L, default/hover).
 - [ ] **2. Export av grafik:** SVG:er (figurer, WHO AM I, COMPETENCE, CASE, CONTACT), hero-rutorna PFL11–13 som WebP och case-bilderna från Figma, optimerade.
 - [ ] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
 - [ ] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
