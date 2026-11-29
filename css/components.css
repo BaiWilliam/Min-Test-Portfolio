@@ -512,10 +512,12 @@ html:not(.js) .nav__bar {
    Rubriken är inte sticky här. Bilden (1920 × 1080) är beskuren i Figma:
    ramen har proportionerna 1177 / 291 och bilden är förstorad och
    förskjuten inuti den.
-   Mobil:   rubrik kolumn 3–6. Uppgifterna som svart text (16 px, 8 px
-            emellan). Sektionen har två tomma rader à 116,24 längst ner.
+   Mobil:   rubrik kolumn 3–6. Uppgifterna 16 px, 8 px emellan. Sektionen
+            har två tomma rader à 116,24 längst ner.
+            Avvikelse från Figma (önskemål): länkarna är blå och
+            understrukna som på desktop, och hela mejladressen visas.
    Desktop: rubrik kolumn 8–12. Uppgifterna 20 px, 16 px emellan,
-            länkarna blå och understrukna.
+            länkarna blå och understrukna, mejl visas som "baiwilliam".
    -------------------------------------------------------------------------- */
 
 .contact {
@@ -551,8 +553,17 @@ html:not(.js) .nav__bar {
 }
 
 .contact__link {
-  color: inherit;
-  text-decoration: none;
+  color: var(--color-blue);
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.contact__link:hover {
+  color: var(--color-text-secondary);
+}
+
+.contact__mail-short {
+  display: none;
 }
 
 @media (min-width: 48em) {
@@ -568,13 +579,11 @@ html:not(.js) .nav__bar {
     gap: 16px;
   }
 
-  .contact__link {
-    color: var(--color-blue);
-    text-decoration: underline;
-    transition: color 0.15s ease;
+  .contact__mail-full {
+    display: none;
   }
 
-  .contact__link:hover {
-    color: var(--color-text-secondary);
+  .contact__mail-short {
+    display: inline;
   }
 }
