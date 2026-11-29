@@ -27,7 +27,7 @@ Portfoliosajt i ren HTML + CSS (plus en liten JS-fil för mobilmeny och case-hov
 - **Video:** skogen.mp4 är 1920×1080, 5 s, H.264, utan ljud (2,8 MB). Den visas 356×200 px och laddas först vid hover. Den kan göras om till mindre storlek senare om ffmpeg installeras.
 - **Mobilmeny:** liten JS-toggle med `aria-expanded`. Avvikelse från Figma: den öppna menyn har transparent bakgrund (inte vit), så hero-teckningen syns bakom länkarna. Stängd meny är fortfarande vit.
 - **Contact på mobil:** avvikelse från Figma (svart text). Kontaktlänkarna är blå och understrukna som på desktop, och mejlen visas som hela adressen baiwilliam@outlook.com. Desktop visar "baiwilliam" som i Figma.
-- **Contact, tomrum i botten:** avvikelse från Figma. Tomrummet under kontaktuppgifterna är kortat från 412 → 60 px (mobil) och 480 → 120 px (desktop).
+- **Contact, tomrum i botten:** avvikelse från Figma. Tomrummet under kontaktuppgifterna är kortat från 412 → 60 px på mobil. Desktop följer Figma (480 px).
 - **Repo:** lokalt git-repo och GitHub. Commit efter varje steg.
 
 ## Filstruktur

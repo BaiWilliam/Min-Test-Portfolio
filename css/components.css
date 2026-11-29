@@ -520,8 +520,8 @@ html:not(.js) .nav__bar {
             länkarna blå och understrukna, mejl visas som "baiwilliam".
    -------------------------------------------------------------------------- */
 
-/* Avvikelse från Figma (önskemål): mindre tomrum under kontaktuppgifterna.
-   Figma: 412 px på mobil och 480 px på desktop. Nu 60 / 120. */
+/* Avvikelse från Figma (önskemål): mindre tomrum under kontaktuppgifterna
+   på mobil, 60 px i stället för Figmas 412. Desktop följer Figma (480). */
 .contact {
   padding-bottom: calc(60 * var(--u));
 }
@@ -570,7 +570,7 @@ html:not(.js) .nav__bar {
 
 @media (min-width: 48em) {
   .contact {
-    padding-bottom: calc(120 * var(--u));
+    padding-bottom: calc(480 * var(--u));
   }
 
   .contact__title {
