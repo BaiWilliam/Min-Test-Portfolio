@@ -57,7 +57,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) o
 - [x] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
 - [x] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
 - [x] **5. Who am I:** rubrik och högerställd brödtext.
-- [ ] **6. Competence:** rubrik och fyra listor (Tools, Clients, Education, Hobbies) med desktopens förskjutna layout och mobilens 2×2.
+- [x] **6. Competence:** rubrik och fyra listor (Tools, Clients, Education, Hobbies) med desktopens förskjutna layout och mobilens 2×2.
 - [ ] **7. Case-tabell:** semantisk tabell/lista, desktop med fyra kolumner, mobil med namn och beställare staplade.
 - [ ] **8. Case-hover:** bilder och video som visas vid hover/fokus per projekt, placerade som i Figma-varianterna, med respekt för `prefers-reduced-motion`.
 - [ ] **9. Contact:** rubrik och länkar för mail, Instagram och telefon (`mailto:`, `tel:`).

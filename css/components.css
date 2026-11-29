@@ -293,3 +293,58 @@ html:not(.js) .nav__bar {
     font-size: var(--text-body);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Competence (Figma: Kompetenser)
+   Mobil:   rubrik kolumn 2–6. Grupperna 2 × 2 (Tools/Clients, Education/
+            Hobbies), varsin halva, 60 px mellan raderna.
+   Desktop: rubrik kolumn 8–12. Grupperna i en inre 6-kolumnsgrid med
+            förskjuten placering: Tools 1, Clients 3 (rad 1),
+            Education 2, Hobbies 4 (rad 2), 80 px mellan raderna.
+   Grupp: rubrik (Subheading) + lista (Body), 16 px emellan.
+   -------------------------------------------------------------------------- */
+
+.competence__title {
+  grid-column: 2 / span 5;
+}
+
+.competence__groups {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: calc(60 * var(--u));
+  align-self: start;
+}
+
+.competence__group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: var(--line-height-normal);
+}
+
+.competence__heading {
+  font-size: var(--text-subheading);
+}
+
+.competence__list {
+  font-size: var(--text-body);
+}
+
+@media (min-width: 48em) {
+  .competence__title {
+    grid-column: 8 / span 5;
+  }
+
+  .competence__groups {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: calc(80 * var(--u));
+  }
+
+  .competence__group--tools     { grid-column: 1; grid-row: 1; }
+  .competence__group--clients   { grid-column: 3; grid-row: 1; }
+  .competence__group--education { grid-column: 2; grid-row: 2; }
+  .competence__group--hobbies   { grid-column: 4; grid-row: 2; }
+}
