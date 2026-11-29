@@ -441,3 +441,68 @@ html:not(.js) .nav__bar {
   .case__client { grid-column: 7 / span 5; grid-row: 1; }
   .case__year   { grid-column: 12;         grid-row: 1; }
 }
+
+/* --------------------------------------------------------------------------
+   Case-hover (Figma: CASE, varianterna Breakpoint3 = PRJ1, Breakpoint4 = PRJ2)
+   Bara desktop. Bilderna ligger fritt i sektionen, mätt från sektionens
+   övre vänstra hörn i 1440-framen (Figma-px × --u), ovanför tabellen.
+   Visas direkt (ingen övergång), som när Figma byter variant.
+   -------------------------------------------------------------------------- */
+
+.case-media {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .case {
+    position: relative;
+  }
+
+  .case .section-title {
+    z-index: 2;
+  }
+
+  .case-media {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .case-media.is-active {
+    visibility: visible;
+  }
+
+  .case-media__item {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    max-width: none;
+    object-fit: cover;
+  }
+
+  /* PRJ1 – Experimentations 2 */
+  .case-media__exp-booklet-page-2 { --x: 978; --y: 380;    --w: 367; --h: 275; }
+  .case-media__exp-booklet        { --x: 302; --y: 149;    --w: 440; --h: 330; }
+  .case-media__exp-booklet-page-1 { --x: 741; --y: 835;    --w: 505; --h: 379; }
+  .case-media__exp-poster         { --x: 191; --y: 867.74; --w: 418; --h: 314; }
+  .case-media__exp-logo           { --x: 16;  --y: 644.74; --w: 453; --h: 172; }
+
+  /* PRJ2 – Skogen */
+  .case-media__skogen-video    { --x: 64;  --y: 621.48; --w: 356; --h: 200; }
+  .case-media__skogen-poster   { --x: 395; --y: 182.48; --w: 484; --h: 363; }
+  .case-media__skogen-poster-2 { --x: 797; --y: 858.48; --w: 442; --h: 332; }
+
+  /* Rader med bilder går att nå med tangentbordet. */
+  .case__row--has-media {
+    cursor: default;
+  }
+
+  .case__row--has-media:focus-visible {
+    outline-offset: -2px;
+  }
+}

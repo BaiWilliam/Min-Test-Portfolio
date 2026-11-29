@@ -118,13 +118,13 @@
           </tr>
         </thead>
         <tbody role="rowgroup">
-          <tr class="case__row" role="row" data-project="experimentations">
+          <tr class="case__row case__row--has-media" role="row" data-project="experimentations">
             <td class="case__number" role="cell">PRJ1</td>
             <td class="case__name" role="cell">EXPERIMENTATIONS 2</td>
             <td class="case__client" role="cell">HÖGSKOLA FÖR SCEN OCH MUSIK</td>
             <td class="case__year" role="cell">2026</td>
           </tr>
-          <tr class="case__row" role="row" data-project="skogen">
+          <tr class="case__row case__row--has-media" role="row" data-project="skogen">
             <td class="case__number" role="cell">PRJ2</td>
             <td class="case__name" role="cell">SKOGEN</td>
             <td class="case__client" role="cell">ME</td>
@@ -138,6 +138,24 @@
           </tr>
         </tbody>
       </table>
+
+      <!-- Hover-bilder per projekt (bara desktop). Placering från Figma-varianterna
+           "Breakpoint3" (PRJ1) och "Breakpoint4" (PRJ2). För att lägga till SPÅR:
+           ge raden klassen case__row--has-media och lägg till en
+           .case-media med data-project="spar". -->
+      <div class="case-media" data-project="experimentations" aria-hidden="true">
+        <img class="case-media__item case-media__exp-booklet-page-2" src="assets/img/case/exp-booklet-page-2.jpg" width="1024" height="768" alt="" loading="lazy" decoding="async">
+        <img class="case-media__item case-media__exp-booklet" src="assets/img/case/exp-booklet.jpg" width="1024" height="768" alt="" loading="lazy" decoding="async">
+        <img class="case-media__item case-media__exp-booklet-page-1" src="assets/img/case/exp-booklet-page-1.jpg" width="1024" height="768" alt="" loading="lazy" decoding="async">
+        <img class="case-media__item case-media__exp-poster" src="assets/img/case/exp-poster.jpg" width="1024" height="768" alt="" loading="lazy" decoding="async">
+        <img class="case-media__item case-media__exp-logo" src="assets/img/case/exp-logo.jpg" width="820" height="312" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <div class="case-media" data-project="skogen" aria-hidden="true">
+        <video class="case-media__item case-media__skogen-video" src="assets/video/skogen.mp4" width="1920" height="1080" muted loop playsinline preload="none"></video>
+        <img class="case-media__item case-media__skogen-poster" src="assets/img/case/skogen-poster.jpg" width="1024" height="768" alt="" loading="lazy" decoding="async">
+        <img class="case-media__item case-media__skogen-poster-2" src="assets/img/case/skogen-poster-2.jpg" width="1024" height="768" alt="" loading="lazy" decoding="async">
+      </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
