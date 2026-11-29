@@ -54,7 +54,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) o
 - [x] **0. Projektgrund:** git-repo, `.gitignore`, mappstruktur, flytta befintliga bilder och videon till `assets/`. *(Commit: planen.)*
 - [x] **1. Design tokens och bas-CSS:** variabler från Figma, reset, typografi, `clamp()`-skala, 12-kolumners grid, länkstilar (S/L, default/hover).
 - [x] **2. Export av grafik:** rubriker, figurer och hero-rutor som PNG, case-bilderna som JPEG (nedskalade) – allt hämtat från Figma.
-- [ ] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
+- [x] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
 - [ ] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
 - [ ] **5. Who am I:** rubrik och högerställd brödtext.
 - [ ] **6. Competence:** rubrik och fyra listor (Tools, Clients, Education, Hobbies) med desktopens förskjutna layout och mobilens 2×2.

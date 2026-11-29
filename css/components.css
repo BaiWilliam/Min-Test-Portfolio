@@ -1,1 +1,135 @@
-/* Komponenter: nav, hero, competence, case, contact. Fylls i steg 3–9. */
+/* ==========================================================================
+   Komponenter
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Navigation (Figma: Components → Navigation)
+   Mobil stängd: vit, padding 8, knappen "Meny" (Link S, blå).          32 px
+   Mobil öppen:  vit, "Close" till höger, 64 px luft, länkar Link L
+                 (blå, utan understrykning) med 8 px mellanrum.         232 px
+   Desktop:      transparent, padding 16, tre länkar med punkt,
+                 blå + understrukna, utspridda över hela bredden.       52 px
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.nav {
+  position: relative;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+  padding: var(--grid-margin);
+  background-color: var(--color-bg-primary);
+}
+
+.nav__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav__toggle {
+  font-size: var(--text-link-sm);
+  line-height: var(--line-height);
+  color: var(--color-blue);
+  text-align: left;
+}
+
+.nav__toggle-close {
+  display: none;
+}
+
+.nav__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: block;
+  font-size: var(--text-link-lg);
+  line-height: var(--line-height);
+  color: var(--color-blue);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav__link:hover {
+  color: var(--color-text-secondary);
+}
+
+/* Utan JavaScript syns länkarna alltid och knappen döljs. */
+html:not(.js) .nav__bar {
+  display: none;
+}
+
+/* Med JavaScript: menyn är stängd tills knappen trycks. */
+.js .nav__menu {
+  display: none;
+}
+
+.js .nav.is-open .nav__bar {
+  justify-content: flex-end;
+}
+
+.js .nav.is-open .nav__toggle-open {
+  display: none;
+}
+
+.js .nav.is-open .nav__toggle-close {
+  display: inline;
+}
+
+/* Den öppna menyn lägger sig över sidan i stället för att trycka ner den. */
+.js .nav.is-open .nav__menu {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: calc(64px - var(--grid-margin)) var(--grid-margin) var(--grid-margin);
+  background-color: var(--color-bg-primary);
+}
+
+@media (min-width: 48em) {
+  .nav {
+    background-color: transparent;
+  }
+
+  .js .nav__bar,
+  .nav__bar {
+    display: none;
+  }
+
+  .js .nav.is-open .nav__menu,
+  .js .nav__menu,
+  .nav__menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    background: none;
+    list-style: disc;
+    color: var(--color-blue);
+  }
+
+  .nav__item {
+    margin-inline-start: 1.5em;
+    font-size: var(--text-link-sm);
+  }
+
+  .nav__link {
+    display: inline;
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+  }
+}
