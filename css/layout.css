@@ -42,11 +42,11 @@ main {
   background-color: var(--color-bg-primary);
 }
 
-/* Handritade rubriker är bilder och står kvar överst när man skrollar
-   genom sektionen (sticky i Figma). */
+/* Handritade rubriker är bilder. På desktop står de kvar överst när man
+   skrollar genom sektionen (sticky i Figma). På mobil är de inte sticky,
+   eftersom de genomskinliga rubrikerna annars hamnar över texten. */
 .section-title {
-  position: sticky;
-  top: 0;
+  position: relative;
   align-self: start;
   grid-row: 1;
   line-height: 0;
@@ -58,6 +58,11 @@ main {
 }
 
 @media (min-width: 48em) {
+  .section-title {
+    position: sticky;
+    top: 0;
+  }
+
   .section {
     row-gap: calc(480 * var(--u));
     padding-top: 0;

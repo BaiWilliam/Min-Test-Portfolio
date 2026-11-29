@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>William Bai – Digital designer</title>
   <meta name="description" content="Portfolio of William Bai, digital designer.">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Tom ikon tills en riktig favicon finns (undviker 404 på /favicon.ico). -->
+  <link rel="icon" href="data:,">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -16,10 +19,10 @@
 </head>
 <body>
   <header class="site-header">
-    <nav class="nav" aria-label="Huvudmeny">
+    <nav class="nav" aria-label="Main">
       <div class="nav__bar">
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-          <span class="nav__toggle-open">Meny</span>
+          <span class="nav__toggle-open" lang="sv">Meny</span>
           <span class="nav__toggle-close">Close</span>
         </button>
       </div>
@@ -50,7 +53,7 @@
 
     <section class="section about grid" id="about" aria-labelledby="about-title">
       <h2 class="section-title about__title" id="about-title">
-        <img src="assets/img/headings/who-am-i.png" width="576" height="138" alt="Who am I">
+        <img src="assets/img/headings/who-am-i.png" width="576" height="138" alt="Who am I" loading="lazy" decoding="async">
       </h2>
       <p class="about__text">
         Lorem ipsum dolor sit amet consectetur. Nibh orci at leo nibh scelerisque ipsum turpis cursus. Viverra fermentum lectus et sit turpis amet sit. Mattis aliquet enim convallis egestas non cras non dolor ante. Varius euismod massa sit id elementum mattis id pharetra.
@@ -59,7 +62,7 @@
 
     <section class="section competence grid" id="competence" aria-labelledby="competence-title">
       <h2 class="section-title competence__title" id="competence-title">
-        <img src="assets/img/headings/competence.png" width="618" height="127" alt="Competence">
+        <img src="assets/img/headings/competence.png" width="618" height="127" alt="Competence" loading="lazy" decoding="async">
       </h2>
 
       <div class="competence__groups">
@@ -103,7 +106,7 @@
 
     <section class="section case grid" id="case" aria-labelledby="case-title">
       <h2 class="section-title case__title" id="case-title">
-        <img src="assets/img/headings/case.png" width="745" height="292" alt="Case">
+        <img src="assets/img/headings/case.png" width="745" height="292" alt="Case" loading="lazy" decoding="async">
       </h2>
 
       <!-- Tabellen får display: grid för layouten; role-attributen behåller

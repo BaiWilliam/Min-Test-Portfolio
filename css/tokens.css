@@ -37,11 +37,13 @@
   --section-gap: clamp(24px, 9.9155px + 3.7559vw, 64px);            /* 24 → 64 */
 
   /* Skalenhet för fritt placerad grafik (hero-teckningen).
-     1 designpixel i Figma = 1 --u. Mobil räknar mot 375-framen,
-     desktop mot 1440-framen (och slutar växa vid 1440).
+     1 designpixel i Figma = 1 --u. Mobil räknar mot 375-framen
+     och slutar växa vid 500 px skärmbredd (annars blir heron över
+     1100 px hög strax under brytpunkten). Desktop räknar mot
+     1440-framen och slutar växa vid 1440.
      Använder cqw mot <body>, som är container (se base.css),
      så att scrollbarens bredd inte räknas med. */
-  --u: calc(100cqw / 375);
+  --u: calc(min(100cqw, 500px) / 375);
 
   /* Brytpunkt (kan inte användas i @media, finns här som dokumentation):
      48em = 768 px – mobil-layout under, desktop-layout över. */
