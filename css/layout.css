@@ -29,6 +29,42 @@ main {
   padding-inline: var(--grid-margin);
 }
 
+/* --------------------------------------------------------------------------
+   Innehållssektioner (Who am I, Competence, Case, Contact)
+   Figma: grid med rubrik i rad 1 och innehåll i rad 2.
+   Mobil:   padding-block 60, radavstånd 60.
+   Desktop: padding-bottom 480, radavstånd 480.
+   -------------------------------------------------------------------------- */
+
+.section {
+  row-gap: calc(60 * var(--u));
+  padding-block: calc(60 * var(--u));
+  background-color: var(--color-bg-primary);
+}
+
+/* Handritade rubriker är bilder och står kvar överst när man skrollar
+   genom sektionen (sticky i Figma). */
+.section-title {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  grid-row: 1;
+  line-height: 0;
+}
+
+.section-title img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48em) {
+  .section {
+    row-gap: calc(480 * var(--u));
+    padding-top: 0;
+    padding-bottom: calc(480 * var(--u));
+  }
+}
+
 /* Fullbredd i griden */
 .col-full {
   grid-column: 1 / -1;

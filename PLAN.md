@@ -56,7 +56,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) o
 - [x] **2. Export av grafik:** rubriker, figurer och hero-rutor som PNG, case-bilderna som JPEG (nedskalade) – allt hämtat från Figma.
 - [x] **3. Navigation:** desktop (Case / About / Contact), mobil med Meny-knapp och öppet läge, ankarlänkar till sektionerna.
 - [x] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
-- [ ] **5. Who am I:** rubrik och högerställd brödtext.
+- [x] **5. Who am I:** rubrik och högerställd brödtext.
 - [ ] **6. Competence:** rubrik och fyra listor (Tools, Clients, Education, Hobbies) med desktopens förskjutna layout och mobilens 2×2.
 - [ ] **7. Case-tabell:** semantisk tabell/lista, desktop med fyra kolumner, mobil med namn och beställare staplade.
 - [ ] **8. Case-hover:** bilder och video som visas vid hover/fokus per projekt, placerade som i Figma-varianterna, med respekt för `prefers-reduced-motion`.

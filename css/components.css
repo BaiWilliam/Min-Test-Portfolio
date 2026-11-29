@@ -258,7 +258,38 @@ html:not(.js) .nav__bar {
     grid-column: 9 / span 3;
     padding-top: calc(858 * var(--u));
     font-size: var(--text-body);
-    line-height: normal;
+    line-height: var(--line-height-normal);
     text-align: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Who am I (Figma: Text Section)
+   Mobil:   rubrik kolumn 1–4 (proportionerlig), text 24 px över hela bredden.
+   Desktop: rubrik 576 × 138, text 20 px i kolumn 5–12. Högerställd text.
+   -------------------------------------------------------------------------- */
+
+.about__title {
+  grid-column: 1 / span 4;
+}
+
+.about__text {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: start;
+  font-size: var(--text-subheading);
+  line-height: var(--line-height-normal);
+  text-align: right;
+}
+
+@media (min-width: 48em) {
+  .about__title img {
+    width: calc(576 * var(--u));
+    max-width: none;
+  }
+
+  .about__text {
+    grid-column: 5 / span 8;
+    font-size: var(--text-body);
   }
 }
