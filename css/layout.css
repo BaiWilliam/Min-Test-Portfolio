@@ -5,6 +5,14 @@
    Över 1440 px centreras innehållet.
    ========================================================================== */
 
+/* Sektioner staplas med samma avstånd som i Figmas Startsida-frame. */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  margin-top: var(--section-gap);
+}
+
 .container {
   width: 100%;
   max-width: var(--grid-max-width);

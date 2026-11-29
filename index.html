@@ -32,8 +32,20 @@
   </header>
 
   <main>
-    <section class="hero" aria-label="Intro">
-      <!-- Steg 4: hero-animation, figurer och citat -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">William Bai</h1>
+
+      <!-- Dekorativ teckning: figurerna + träd och namn som animeras i tre bildrutor -->
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-art__img hero-art__audience" src="assets/img/hero/audience.png" width="1920" height="1080" alt="">
+        <img class="hero-art__img hero-art__frame hero-art__frame--1" src="assets/img/hero/pfl11.png" width="1920" height="1080" alt="" fetchpriority="high">
+        <img class="hero-art__img hero-art__frame hero-art__frame--2" src="assets/img/hero/pfl12.png" width="1920" height="1080" alt="">
+        <img class="hero-art__img hero-art__frame hero-art__frame--3" src="assets/img/hero/pfl13.png" width="1920" height="1080" alt="">
+      </div>
+
+      <div class="hero__inner grid">
+        <p class="hero__quote">“Oh, he is a digital designer”</p>
+      </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">

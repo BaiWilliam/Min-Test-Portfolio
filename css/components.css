@@ -133,3 +133,127 @@ html:not(.js) .nav__bar {
     text-decoration-thickness: from-font;
   }
 }
+
+/* Den öppna mobilmenyn ska ligga över hero-teckningen. */
+.site-header:has(.nav.is-open) {
+  z-index: 30;
+}
+
+/* --------------------------------------------------------------------------
+   Hero (Figma: Startsida → Hero + teckningslagret ovanpå)
+   Teckningen ligger i ett eget lager som i Figma är placerat från sidans
+   överkant (desktop: top -164, mobil: left -65 / top -140) och klipps av
+   lagrets ram. Alla mått är Figma-pixlar × --u.
+   Animationen: PFL11 → PFL12 → PFL13, loop på 0,614 s, hårda bildbyten.
+   -------------------------------------------------------------------------- */
+
+.hero {
+  height: calc(563.519 * var(--u));
+}
+
+.hero-art {
+  position: absolute;
+  z-index: 20; /* över navigationens vita bakgrund, som i Figma */
+  left: calc(-65 * var(--u));
+  top: calc(-140 * var(--u));
+  width: calc(526 * var(--u));
+  height: calc(739 * var(--u));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-art__img {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Mobil (375-framen) */
+.hero-art__audience { --x: 45;  --y: 315; --w: 527; --h: 297; }
+.hero-art__frame--1 { --x: 5;   --y: 130; --w: 510; --h: 287; }
+.hero-art__frame--2 { --x: 0;   --y: 126; --w: 493; --h: 277; }
+.hero-art__frame--3 { --x: 0;   --y: 126; --w: 521; --h: 293; }
+
+.hero-art__frame {
+  opacity: 0;
+  animation-duration: 0.614s;
+  animation-timing-function: step-end;
+  animation-iteration-count: infinite;
+}
+
+.hero-art__frame--1 {
+  opacity: 1;
+  animation-name: hero-frame-1;
+}
+
+.hero-art__frame--2 {
+  animation-name: hero-frame-2;
+}
+
+.hero-art__frame--3 {
+  animation-name: hero-frame-3;
+}
+
+/* Tidpunkterna kommer från Figmas tidslinje (desktop). */
+@keyframes hero-frame-1 {
+  0%       { opacity: 1; }
+  32.353%  { opacity: 0; }
+  100%     { opacity: 0; }
+}
+
+@keyframes hero-frame-2 {
+  0%       { opacity: 0; }
+  32.353%  { opacity: 1; }
+  62.498%  { opacity: 0; }
+  100%     { opacity: 0; }
+}
+
+@keyframes hero-frame-3 {
+  0%       { opacity: 0; }
+  62.498%  { opacity: 1; }
+  100%     { opacity: 1; }
+}
+
+/* Minskad rörelse: visa bara första bildrutan. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__frame {
+    animation: none !important;
+  }
+}
+
+/* Citatet finns bara på desktop. */
+.hero__quote {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .hero {
+    height: calc(1389 * var(--u));
+  }
+
+  .hero-art {
+    left: calc((100cqw - min(100cqw, 1440px)) / 2);
+    top: calc(-164 * var(--u));
+    width: calc(1440 * var(--u));
+    height: calc(1468 * var(--u));
+  }
+
+  /* Desktop (1440-framen) */
+  .hero-art__audience { --x: 90;  --y: 677; --w: 1554; --h: 874; }
+  .hero-art__frame--1 { --x: -29; --y: 134; --w: 1504; --h: 846; }
+  .hero-art__frame--2 { --x: -46; --y: 121; --w: 1452; --h: 817; }
+  .hero-art__frame--3 { --x: -46; --y: 121; --w: 1532; --h: 862; }
+
+  .hero__quote {
+    display: block;
+    grid-column: 9 / span 3;
+    padding-top: calc(858 * var(--u));
+    font-size: var(--text-body);
+    line-height: normal;
+    text-align: center;
+  }
+}

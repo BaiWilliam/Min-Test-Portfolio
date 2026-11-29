@@ -30,6 +30,10 @@ body {
   background-color: var(--color-bg-primary);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  /* Gör body till container så att cqw (i --u) mäter sidans bredd utan scrollbar.
+     Body blir också referens för absolut placerad grafik (hero-teckningen). */
+  container-type: inline-size;
+  position: relative;
 }
 
 img,
