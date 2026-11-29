@@ -513,15 +513,17 @@ html:not(.js) .nav__bar {
    ramen har proportionerna 1177 / 291 och bilden är förstorad och
    förskjuten inuti den.
    Mobil:   rubrik kolumn 3–6. Uppgifterna 16 px, 8 px emellan. Sektionen
-            har två tomma rader à 116,24 längst ner.
+            har två tomma rader à 116,24 längst ner (här kortat, se nedan).
             Avvikelse från Figma (önskemål): länkarna är blå och
             understrukna som på desktop, och hela mejladressen visas.
    Desktop: rubrik kolumn 8–12. Uppgifterna 20 px, 16 px emellan,
             länkarna blå och understrukna, mejl visas som "baiwilliam".
    -------------------------------------------------------------------------- */
 
+/* Avvikelse från Figma (önskemål): mindre tomrum under kontaktuppgifterna.
+   Figma: 412 px på mobil och 480 px på desktop. Nu 60 / 120. */
 .contact {
-  padding-bottom: calc((60 + 116.24 + 60 + 116.24 + 60) * var(--u));
+  padding-bottom: calc(60 * var(--u));
 }
 
 .contact__title {
@@ -568,7 +570,7 @@ html:not(.js) .nav__bar {
 
 @media (min-width: 48em) {
   .contact {
-    padding-bottom: calc(480 * var(--u));
+    padding-bottom: calc(120 * var(--u));
   }
 
   .contact__title {
