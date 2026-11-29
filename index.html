@@ -101,8 +101,43 @@
       </div>
     </section>
 
-    <section class="case" id="case" aria-labelledby="case-title">
-      <!-- Steg 7–8: Case-tabell och hover -->
+    <section class="section case grid" id="case" aria-labelledby="case-title">
+      <h2 class="section-title case__title" id="case-title">
+        <img src="assets/img/headings/case.png" width="745" height="292" alt="Case">
+      </h2>
+
+      <!-- Tabellen får display: grid för layouten; role-attributen behåller
+           tabellsemantiken för skärmläsare. -->
+      <table class="case__table" role="table">
+        <thead role="rowgroup">
+          <tr class="case__row case__row--head" role="row">
+            <th class="case__number" role="columnheader" scope="col">number</th>
+            <th class="case__name" role="columnheader" scope="col">name</th>
+            <th class="case__client" role="columnheader" scope="col">who</th>
+            <th class="case__year" role="columnheader" scope="col">year</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr class="case__row" role="row" data-project="experimentations">
+            <td class="case__number" role="cell">PRJ1</td>
+            <td class="case__name" role="cell">EXPERIMENTATIONS 2</td>
+            <td class="case__client" role="cell">HÖGSKOLA FÖR SCEN OCH MUSIK</td>
+            <td class="case__year" role="cell">2026</td>
+          </tr>
+          <tr class="case__row" role="row" data-project="skogen">
+            <td class="case__number" role="cell">PRJ2</td>
+            <td class="case__name" role="cell">SKOGEN</td>
+            <td class="case__client" role="cell">ME</td>
+            <td class="case__year" role="cell">2026</td>
+          </tr>
+          <tr class="case__row" role="row" data-project="spar">
+            <td class="case__number" role="cell">PRJ3</td>
+            <td class="case__name" role="cell">SPÅR</td>
+            <td class="case__client" role="cell">YRGO</td>
+            <td class="case__year" role="cell">2026</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">

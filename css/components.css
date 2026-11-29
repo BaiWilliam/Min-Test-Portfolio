@@ -348,3 +348,96 @@ html:not(.js) .nav__bar {
   .competence__group--education { grid-column: 2; grid-row: 2; }
   .competence__group--hobbies   { grid-column: 4; grid-row: 2; }
 }
+
+/* --------------------------------------------------------------------------
+   Case-tabell (Figma: CASE)
+   Mobil:   ingen synlig rubrikrad. Varje rad: nummer till vänster (2 av 12
+            kolumner), namn och beställare staplade (8 kolumner), år till
+            höger (2 kolumner). Kolumnavstånd 16, radavstånd 8, padding 16.
+   Desktop: tabellen i kolumn 5–12. Rubrikrad (padding 8) + rader (padding
+            16) i en inre 12-kolumnsgrid med 10 px avstånd:
+            nummer 1, namn 2–6, beställare 7–11, år 12.
+   Linjer: 1 px svart, överst på första raden och under varje rad.
+   -------------------------------------------------------------------------- */
+
+.case__title {
+  grid-column: 1 / span 3;
+}
+
+.case__table,
+.case__table thead,
+.case__table tbody {
+  display: block;
+}
+
+.case__table {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: start;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+  line-height: var(--line-height-normal);
+}
+
+.case__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: calc(16 * var(--u));
+  row-gap: 8px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+}
+
+.case__table tbody .case__row:first-child {
+  border-top: 1px solid var(--color-text-primary);
+}
+
+.case__row th,
+.case__row td {
+  padding: 0;
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+}
+
+/* Rubrikraden behövs för skärmläsare men syns bara på desktop. */
+.case__row--head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.case__number { grid-column: 1 / span 2;  grid-row: 1 / span 2; }
+.case__name   { grid-column: 3 / span 8;  grid-row: 1; }
+.case__client { grid-column: 3 / span 8;  grid-row: 2; }
+.case__year   { grid-column: 11 / span 2; grid-row: 1; }
+
+@media (min-width: 48em) {
+  .case__table {
+    grid-column: 5 / span 8;
+  }
+
+  .case__row {
+    column-gap: calc(10 * var(--u));
+    row-gap: 0;
+  }
+
+  .case__row--head {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    padding-block: 8px;
+    border-bottom: 0;
+  }
+
+  .case__number { grid-column: 1;          grid-row: 1; white-space: nowrap; }
+  .case__name   { grid-column: 2 / span 5; grid-row: 1; }
+  .case__client { grid-column: 7 / span 5; grid-row: 1; }
+  .case__year   { grid-column: 12;         grid-row: 1; }
+}

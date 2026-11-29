@@ -58,7 +58,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) o
 - [x] **4. Hero:** animationen med träd och namn (tre bildrutor i loop), figurerna och citatet ”Oh, he is a digital designer”.
 - [x] **5. Who am I:** rubrik och högerställd brödtext.
 - [x] **6. Competence:** rubrik och fyra listor (Tools, Clients, Education, Hobbies) med desktopens förskjutna layout och mobilens 2×2.
-- [ ] **7. Case-tabell:** semantisk tabell/lista, desktop med fyra kolumner, mobil med namn och beställare staplade.
+- [x] **7. Case-tabell:** semantisk tabell/lista, desktop med fyra kolumner, mobil med namn och beställare staplade.
 - [ ] **8. Case-hover:** bilder och video som visas vid hover/fokus per projekt, placerade som i Figma-varianterna, med respekt för `prefers-reduced-motion`.
 - [ ] **9. Contact:** rubrik och länkar för mail, Instagram och telefon (`mailto:`, `tel:`).
 - [ ] **10. Finjustering:** pixeljämförelse mot Figma på 375 / 768 / 1024 / 1440 / 1920 px, tillgänglighet (alt-texter, fokus, kontrast), bildstorlekar och laddning.
@@ -69,4 +69,5 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (375 och 1440 px) o
 - Innehåll: riktig ”Who am I”-text (nu lorem ipsum) och riktiga kompetenslistor.
 - Ska case-raderna länka till egna sidor längre fram?
 - Hover-bilder för PRJ3 SPÅR.
+- Sticky-rubrikerna (genomskinliga PNG:er) ligger ovanpå sektionens text när man scrollar förbi, t.ex. COMPETENCE över Education/Hobbies på mobil. Följer designen, men kan behöva vit bakgrund eller annan lösning.
 - Mobil-hero skalar mot 375-framen och blir mycket hög strax under 768 px (ca 1150 px vid 767). Ta ställning i steg 10: tak på skalningen eller låta det vara.
