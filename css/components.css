@@ -84,7 +84,12 @@ html:not(.js) .nav__bar {
   display: inline;
 }
 
-/* Den öppna menyn lägger sig över sidan i stället för att trycka ner den. */
+/* Den öppna menyn lägger sig över sidan i stället för att trycka ner den.
+   Avvikelse från Figma (önskemål): öppen meny har transparent bakgrund. */
+.js .nav.is-open {
+  background-color: transparent;
+}
+
 .js .nav.is-open .nav__menu {
   display: flex;
   position: absolute;
@@ -92,7 +97,7 @@ html:not(.js) .nav__bar {
   left: 0;
   right: 0;
   padding: calc(64px - var(--grid-margin)) var(--grid-margin) var(--grid-margin);
-  background-color: var(--color-bg-primary);
+  background-color: transparent;
 }
 
 @media (min-width: 48em) {

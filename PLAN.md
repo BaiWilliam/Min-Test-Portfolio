@@ -25,7 +25,7 @@ Portfoliosajt i ren HTML + CSS (plus en liten JS-fil för mobilmeny och case-hov
 - **Grafik:** rubrikerna (WHO AM I, COMPETENCE, CASE, CONTACT), figurerna och hero-rutorna är rasterbilder i Figma, inte vektorer. De används som PNG med genomskinlighet (redan små, 12–164 kB). WebP gick inte att skapa (`sips` saknar stöd och inga andra verktyg finns), så case-fotona är JPEG, nedskalade från 4000×3000 till 1024×768.
 - **Rubrikerna är sticky** i Figma (`position: sticky; top: 0`) och stannar kvar överst medan man skrollar genom sektionen.
 - **Video:** skogen.mp4 är 1920×1080, 5 s, H.264, utan ljud (2,8 MB). Den visas 356×200 px och laddas först vid hover. Den kan göras om till mindre storlek senare om ffmpeg installeras.
-- **Mobilmeny:** liten JS-toggle med `aria-expanded`.
+- **Mobilmeny:** liten JS-toggle med `aria-expanded`. Avvikelse från Figma: den öppna menyn har transparent bakgrund (inte vit), så hero-teckningen syns bakom länkarna. Stängd meny är fortfarande vit.
 - **Repo:** lokalt git-repo och GitHub. Commit efter varje steg.
 
 ## Filstruktur
